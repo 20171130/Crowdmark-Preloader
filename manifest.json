@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Crowdmark Preloader",
+  "version": "1.0",
+  "description": "Preloads the next 3 ungraded booklets to speed up grading.",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "tabs"
+  ],
+  "host_permissions": [
+    "*://app.crowdmark.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": ["*://app.crowdmark.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  }
+}
